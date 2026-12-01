@@ -1,0 +1,6 @@
+{
+  "name": "وَجْد للتابلوهات | لوحات بدوية مودرن",
+  "description": "متجر مصري للتابلوهات البدوية المودرن ولوحات الكانفاس الأصلية المستوحاة من الصحراء والتراث السيناوي بتوصيل لجميع محافظات مصر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

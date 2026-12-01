@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-royal: #0F1E36;
+    --navy-deep: #162642;
+    --vanilla-main: #FAF6EE;
+    --vanilla-soft: #F3E5AB;
+    --terracotta: #FF6B2C;
+    --amber-warm: #FFA500;
+    --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: var(--vanilla-main);
+    color: var(--navy-royal);
+    overflow-x: clip;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* iOS Glassmorphism Overlays */
+.ios-glass-navy {
+  background: rgba(15, 30, 54, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ios-glass-light {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Periodic CTA light-shimmer sweep (transform/opacity only for 60fps) */
+@keyframes shimmer-sweep {
+  0%, 55% {
+    transform: translateX(140%) skewX(-20deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 0.55;
+  }
+  85%, 100% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(140%) skewX(-20deg);
+  animation: shimmer-sweep 4.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Seamless RTL Marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle WhatsApp pulse ring (compositor-only) */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: wa-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Subtle dune float */
+@keyframes dune-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(12px, 3px, 0);
+  }
+}
+
+.animate-dune-slow {
+  animation: dune-drift 9s ease-in-out infinite;
+}
+
+/* Desert Motion Graphics Background Keyframes (GPU-composited transform/opacity only) */
+@keyframes sand-mote-sweep {
+  0% {
+    transform: translate3d(-4vw, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(52vw, -18px, 0) scale(1.1);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(108vw, 10px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.desert-sand-mote {
+  animation: sand-mote-sweep 12s linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sun-compass-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.desert-sun-spin {
+  animation: sun-compass-spin 55s linear infinite;
+  will-change: transform;
+}
+
+@keyframes shooting-star-pass {
+  0%, 72% {
+    transform: translate3d(0, 0, 0) rotate(-18deg) scaleX(0.3);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.95;
+    transform: translate3d(-90px, 30px, 0) rotate(-18deg) scaleX(1.1);
+  }
+  92%, 100% {
+    transform: translate3d(-280px, 95px, 0) rotate(-18deg) scaleX(0.5);
+    opacity: 0;
+  }
+}
+
+.desert-shooting-star {
+  animation: shooting-star-pass 8.5s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes desert-dune-glide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(24px, -6px, 0);
+  }
+}
+
+.desert-dune-glide {
+  animation: desert-dune-glide 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes desert-wind-flow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(-28px, 8px, 0) scaleY(1.04);
+  }
+}
+
+.desert-wind-flow {
+  animation: desert-wind-flow 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Custom subtle scrollbars for snap-scroll reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-shimmer::after,
+  .animate-marquee-rtl,
+  .wa-pulse-ring,
+  .animate-dune-slow,
+  .desert-sand-mote,
+  .desert-sun-spin,
+  .desert-shooting-star,
+  .desert-dune-glide,
+  .desert-wind-flow {
+    animation: none !important;
+  }
+}
